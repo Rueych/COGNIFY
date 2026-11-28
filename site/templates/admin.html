@@ -1,7 +1,0 @@
-{% extends "base.html" %}
-{% block titulo %}Mensagens{% endblock %}
-{% block conteudo %}
-<section class="texto"><h1>Mensagens recebidas</h1>
-{% for l in linhas %}<article class="bloco"><h2>{{ l.tipo }} · {{ l.extensao }} <small>{{ l.criado }}</small></h2><p>{{ l.mensagem }}</p><p><small>{{ l.nome }} {{ l.contato }}</small></p></article>
-{% else %}<p>Nenhuma mensagem ainda.</p>{% endfor %}</section>
-{% endblock %}
