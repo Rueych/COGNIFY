@@ -12,12 +12,15 @@
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo">
   <a class="marca" href="{{ url_for('inicio') }}"><span class="logo">C</span>Cognify</a>
-  <nav aria-label="Principal">
-    {% for rota, nome in MENU %}<a href="{{ url_for(rota) }}"{% if request.endpoint == rota %} aria-current="page"{% endif %}>{{ nome }}</a>{% endfor %}
-  </nav>
-  {% if request.endpoint == "inicio" %}
-  <button id="alternar-foco" type="button" aria-pressed="true">Faixa de foco: ligada</button>
-  {% endif %}
+  <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menu de navegação">☰ Menu</button>
+  <div id="menu-principal" class="topo-menu">
+    <nav aria-label="Principal">
+      {% for rota, nome in MENU %}<a href="{{ url_for(rota) }}"{% if request.endpoint == rota %} aria-current="page"{% endif %}>{{ nome }}</a>{% endfor %}
+    </nav>
+    {% if request.endpoint == "inicio" %}
+    <button id="alternar-foco" type="button" aria-pressed="true">Faixa de foco: ligada</button>
+    {% endif %}
+  </div>
 </header>
 <main id="conteudo">
   {% for cat, m in get_flashed_messages(with_categories=true) %}<p class="aviso {{ cat }}" role="status">{{ m }}</p>{% endfor %}

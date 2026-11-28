@@ -10,7 +10,7 @@
     <div class="heroi-bloco-branco">
       <p class="texto-destaque">O <strong>Cognify</strong> é uma extensão de acessibilidade desenvolvida para tornar a web um lugar mais amigável. Ideal para quem tem dislexia ou simplesmente busca uma leitura sem distrações.</p>
       <p>Com ele, você muda a fonte, o espaçamento, pausa animações irritantes, cria resumos com Inteligência Artificial e destaca apenas o trecho que você está lendo. Feitas para pessoas com dislexia e outras formas de neurodivergência.</p>
-      <p>Mova o mouse sobre a tela: só a faixa clara fica nítida. É o mesmo efeito do Modo Foco da extensão.</p>
+      <p>Mova o mouse (ou deslize o dedo na tela): só a faixa clara fica nítida. É o mesmo efeito do Modo Foco da extensão.</p>
       <p class="acoes">
         <a class="botao" href="{{ url_for('extensoes') }}">Baixar extensões</a> 
         <a class="botao claro alt-btn" href="#testar">Testar no navegador</a>
@@ -37,7 +37,7 @@
 </section>
 <section class="teste" id="testar">
   <h2>Teste a extensão aqui</h2>
-  <p>A janela da esquerda é a própria extensão. Mude uma opção e veja o resultado na página de exemplo.</p>
+  <p>Mude uma opção na janela da extensão e veja o resultado na hora na página de exemplo.</p>
   <div class="teste-area-wrapper">
     <div class="teste-grade">
       <div class="teste-pagina">
@@ -50,7 +50,6 @@
       </div>
     </div>
   </div>
-  
 </section>
 <div hidden><iframe src="{{ url_for('static', filename='teste/fundo.html') }}" title="Processo da extensão"></iframe></div>
 {% endblock %}

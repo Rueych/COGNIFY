@@ -14,10 +14,7 @@
         <li>{{ r }}</li>
       {% endfor %}
     </ul>
-    
-    <!-- Link direto para baixar, sem a condição if -->
     <a class="botao" href="{{ url_for('baixar', id=e.id) }}">Baixar {{ e.nome }} (.zip)</a>
-    
   </article>
   {% endfor %}
 </section>
