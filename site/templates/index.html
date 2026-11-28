@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<section class="heroi regua" data-y="42">
+  <div class="heroi-conteudo">
+    <div class="heroi-titulos">
+      <h1 class="titulo-gigante">Ler na web<br>sem perder a linha</h1>
+      <p class="subtitulo-gigante">É apenas um dia ruim, não uma vida ruim.</p>
+    </div>
+    <div class="heroi-bloco-branco">
+      <p class="texto-destaque">O <strong>Cognify</strong> é uma extensão de acessibilidade desenvolvida para tornar a web um lugar mais amigável. Ideal para quem tem dislexia ou simplesmente busca uma leitura sem distrações.</p>
+      <p>Com ele, você muda a fonte, o espaçamento, pausa animações irritantes, cria resumos com Inteligência Artificial e destaca apenas o trecho que você está lendo. Feitas para pessoas com dislexia e outras formas de neurodivergência.</p>
+      <p>Mova o mouse sobre a tela: só a faixa clara fica nítida. É o mesmo efeito do Modo Foco da extensão.</p>
+      <p class="acoes">
+        <a class="botao" href="{{ url_for('extensoes') }}">Baixar extensões</a> 
+        <a class="botao claro alt-btn" href="#testar">Testar no navegador</a>
+      </p>
+    </div>
+  </div>
+</section>
+<section class="texto">
+  <h2>O que você encontra aqui</h2>
+  <div class="grade-cards">
+    <a class="card-link" href="{{ url_for('extensoes') }}">
+      <h3>Extensões</h3><p>Baixe o arquivo da versão mais recente.</p>
+    </a>
+    <a class="card-link" href="#testar">
+      <h3>Testar</h3><p>Use a extensão aqui embaixo antes de baixar.</p>
+    </a>
+    <a class="card-link" href="{{ url_for('configurar') }}">
+      <h3>Configurar</h3><p>Como ligar, desligar e restaurar cada ajuste.</p>
+    </a>
+    <a class="card-link" href="{{ url_for('reclamacoes') }}">
+      <h3>Reclamações</h3><p>Algo não funcionou? Conte para a gente.</p>
+    </a>
+  </div>
+</section>
+<section class="teste" id="testar">
+  <h2>Teste a extensão aqui</h2>
+  <p>A janela da esquerda é a própria extensão. Mude uma opção e veja o resultado na página de exemplo.</p>
+  <div class="teste-area-wrapper">
+    <div class="teste-grade">
+      <div class="teste-pagina">
+        <h3 class="teste-titulo">1. Página de exemplo</h3>
+        <iframe id="nn-pagina" src="{{ url_for('static', filename='teste/pagina.html') }}" title="Página de exemplo"></iframe>
+      </div>
+      <div class="teste-janela">
+        <h3 class="teste-titulo">2. Página na Extensão</h3>
+        <iframe src="{{ url_for('teste_popup') }}" title="Janela da extensão"></iframe>
+      </div>
+    </div>
+  </div>
+  
+</section>
+<div hidden><iframe src="{{ url_for('static', filename='teste/fundo.html') }}" title="Processo da extensão"></iframe></div>
+{% endblock %}

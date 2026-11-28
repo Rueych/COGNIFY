@@ -1,0 +1,454 @@
+@font-face {
+  font-family: "OpenDyslexic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src:
+    url("https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/files/opendyslexic-latin-400-normal.woff2") format("woff2"),
+    url("https://cdnjs.cloudflare.com/ajax/libs/fontsource-opendyslexic/5.3.0/files/opendyslexic-latin-400-normal.woff") format("woff");
+}
+
+/* Tirar a cor (Escala de cinza em toda a tela) */
+#cognify-grayscale-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2147483645 !important;
+  pointer-events: none !important;
+  backdrop-filter: grayscale(100%) !important;
+  -webkit-backdrop-filter: grayscale(100%) !important;
+}
+
+/* Modo Calmo (cores suaves + parar movimentos) */
+html.fl-calm-mode *,
+html.fl-calm-mode *::before,
+html.fl-calm-mode *::after {
+  animation-play-state: paused !important;
+  animation-duration: 0.001s !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+html.fl-calm-mode img,
+html.fl-calm-mode video,
+html.fl-calm-mode canvas,
+html.fl-calm-mode svg {
+  filter: saturate(65%) brightness(0.97) !important;
+}
+
+/* Régua / Modo Foco */
+#fl-focus-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+}
+
+.fl-focus-band {
+  position: fixed;
+  left: 0;
+  right: 0;
+  background: rgba(11, 24, 20, 0.56);
+}
+
+.fl-focus-band--top {
+  top: 0;
+  height: 0;
+  border-bottom: 2px solid #0B2820;
+}
+
+.fl-focus-band--bottom {
+  bottom: 0;
+  top: 100%;
+  border-top: 2px solid #0B2820;
+}
+
+#cognify-ruler-audio-btn {
+  position: fixed;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2147483647;
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #0B2820;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: Verdana, "Trebuchet MS", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+  user-select: none;
+}
+
+#cognify-ruler-audio-btn:hover {
+  background: #061813;
+  transform: translateY(-50%) scale(1.03);
+}
+
+#cognify-ruler-audio-btn.is-speaking {
+  background: #991b1b;
+  border-color: #fef08a;
+}
+
+#cognify-ruler-audio-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fl-focus-band--top,
+  .fl-focus-band--bottom {
+    transition: height 60ms linear, top 60ms linear;
+  }
+  #cognify-ruler-audio-btn {
+    transition: top 60ms linear, background-color 0.15s ease, transform 0.12s ease;
+  }
+}
+
+/* Destaque de Formulários */
+html.gamma-highlight-forms input[type="text"],
+html.gamma-highlight-forms input[type="email"],
+html.gamma-highlight-forms input[type="password"],
+html.gamma-highlight-forms input[type="search"],
+html.gamma-highlight-forms input[type="tel"],
+html.gamma-highlight-forms input[type="url"],
+html.gamma-highlight-forms input[type="number"],
+html.gamma-highlight-forms textarea,
+html.gamma-highlight-forms select {
+  outline: 2px solid #0B2820 !important;
+  outline-offset: 2px !important;
+  background-color: #e5ecea !important;
+}
+
+html.gamma-highlight-forms button,
+html.gamma-highlight-forms input[type="submit"] {
+  outline: 2px solid #0B2820 !important;
+  outline-offset: 2px !important;
+}
+
+/* Widget Flutuante "Onde Parei?" */
+#betahub-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  width: 320px;
+  background: #ffffff;
+  border: 2px solid #0B2820;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  font-family: Verdana, "Trebuchet MS", Arial, sans-serif;
+  overflow: hidden;
+}
+
+.betahub-widget-header {
+  background: #0B2820;
+  color: #ffffff;
+  padding: 8px 12px;
+  font-size: 17px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.betahub-widget-header button {
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+.betahub-widget-body {
+  padding: 12px;
+  font-size: 17px;
+  color: #1b1f23;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+/* Alerta Flutuante de Abas Abertas */
+#cognify-tab-alert {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  width: min(440px, calc(100vw - 32px));
+  background: #ffffff;
+  border: 2px solid #b91c1c;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  font-family: Verdana, "Trebuchet MS", Arial, sans-serif;
+  overflow: hidden;
+  color: #1b1f23;
+}
+
+.cognify-tab-alert-header {
+  background: #b91c1c;
+  color: #ffffff;
+  padding: 8px 12px;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cognify-tab-alert-header button {
+  background: transparent;
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cognify-tab-alert-body {
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Card Flutuante Cognify IA (Menu de Contexto) */
+#neuronav-ai-overlay {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  width: 440px;
+  max-width: calc(100vw - 40px);
+  background: #ffffff;
+  border: 2px solid #0B2820;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  font-family: Verdana, "Trebuchet MS", Arial, sans-serif;
+  overflow: hidden;
+  color: #1f2937;
+}
+
+.neuronav-ai-overlay-header {
+  background: #0B2820;
+  color: #ffffff;
+  padding: 10px 12px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.neuronav-ai-overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.neuronav-ai-overlay-btn {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ffffff;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.neuronav-ai-overlay-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.neuronav-ai-overlay-close {
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  padding: 3px 8px;
+}
+
+.neuronav-ai-overlay-body {
+  padding: 14px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: #1b1f23;
+  max-height: 60vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Teclado Virtual na Tela */
+#cognify-virtual-keyboard {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  width: min(820px, calc(100vw - 20px));
+  background: #faf9f5;
+  border: 2px solid #0B2820;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  font-family: Verdana, "Trebuchet MS", Arial, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  color: #1b1f23;
+}
+
+#cognify-virtual-keyboard.is-minimized {
+  width: auto;
+  left: auto;
+  right: 16px;
+  bottom: 16px;
+  transform: none;
+}
+
+#cognify-virtual-keyboard.is-minimized .cognify-vk-body {
+  display: none;
+}
+
+.cognify-vk-header {
+  background: #0B2820;
+  color: #ffffff;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: grab;
+  touch-action: none;
+}
+
+#cognify-virtual-keyboard.is-dragging .cognify-vk-header {
+  cursor: grabbing;
+}
+
+#cognify-virtual-keyboard.is-dragging {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  opacity: 0.96;
+}
+
+.cognify-vk-title {
+  font-size: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cognify-vk-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cognify-vk-header-btn {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cognify-vk-header-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.cognify-vk-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #faf9f5;
+}
+
+.cognify-vk-row {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.cognify-vk-key {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  background: #ffffff;
+  color: #1b1f23;
+  border: 2px solid #0B2820;
+  border-radius: 8px;
+  font-family: Verdana, "Trebuchet MS", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 2px 0 #0B2820;
+}
+
+.cognify-vk-key:hover {
+  background: #e5ecea;
+}
+
+.cognify-vk-key:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.cognify-vk-key--special {
+  background: #e5ecea;
+  color: #0B2820;
+  font-size: 14px;
+  flex: 1.5;
+}
+
+.cognify-vk-key--primary {
+  background: #0B2820;
+  color: #ffffff;
+  font-size: 14px;
+  flex: 1.6;
+}
+
+.cognify-vk-key--primary:hover {
+  background: #061813;
+}
+
+.cognify-vk-key--space {
+  flex: 4.5;
+  font-size: 15px;
+}
+
+.cognify-vk-key.is-active {
+  background: #0B2820;
+  color: #ffffff;
+}

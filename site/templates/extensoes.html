@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block titulo %}Extensões{% endblock %}
+{% block conteudo %}
+<section class="texto">
+  <h1>Extensões para baixar</h1>
+  <p class="texto-destaque">Conheça nossas ferramentas projetadas para devolver o controle da navegação a você. Nossa principal extensão, o <strong>Cognify</strong>, agrupa leitura adaptada, modo foco, organização de abas e assistência por Inteligência Artificial em um só lugar.</p>
+  
+  {% for e in extensoes %}
+  <article class="bloco">
+    <h2>{{ e.nome }} <small>versão {{ e.versao }}</small></h2>
+    <p>{{ e.resumo }}</p>
+    <ul>
+      {% for r in e.recursos %}
+        <li>{{ r }}</li>
+      {% endfor %}
+    </ul>
+    
+    <!-- Link direto para baixar, sem a condição if -->
+    <a class="botao" href="{{ url_for('baixar', id=e.id) }}">Baixar {{ e.nome }} (.zip)</a>
+    
+  </article>
+  {% endfor %}
+</section>
+{% endblock %}
