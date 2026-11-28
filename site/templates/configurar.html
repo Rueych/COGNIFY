@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Configurar{% endblock %}
+{% block conteudo %}
+<section class="texto">
+  <h1>Como configurar</h1>
+<p class="texto-destaque">A extensão foi desenhada para ser simples. Ao clicar no ícone do Cognify  no seu Chrome, você verá um painel organizado em abas. Tudo que você altera é aplicado instantaneamente na página, sem precisar recarregar.</p>
+  <p>Clique no ícone da extensão na barra do Chrome. A janela tem quatro abas. Cada ajuste vale na hora, sem recarregar a página.</p>
+  <div class="config-grid">
+    <div class="config-item">
+      <h3>Leitura</h3>
+      <p>Troca o tipo de letra (Lexend, Atkinson ou OpenDyslexic) e muda o tamanho da letra e o espaço entre linhas e entre letras. Também tira as letras maiúsculas forçadas e deixa o negrito mais leve.</p>
+    </div>
+    <div class="config-item">
+      <h3>Foco</h3>
+      <p>Liga a régua de leitura que segue o mouse, o modo calmo e o parar movimentos. Mostra o número de abas no ícone, bloqueia pop-ups e impede a página de recarregar sozinha.</p>
+    </div>
+    <div class="config-item">
+      <h3>Organizar</h3>
+      <p>Guarda onde você parou, as páginas salvas, as anotações e a lista de tarefas.</p>
+    </div>
+    <div class="config-item">
+      <h3>IA</h3>
+      <p>Resume a página, deixa o texto simples, mostra o que fazer e responde perguntas.</p>
+    </div>
+    <div class="config-item alert">
+      <h3>Voltar ao padrão</h3>
+      <p>Desfaz os ajustes de letra e de foco. Tarefas e anotações ficam seguras.</p>
+    </div>
+    <div class="config-item danger">
+      <h3>Apagar tudo</h3>
+      <p>Apaga permanentemente os ajustes, além das tarefas, anotações e páginas salvas.</p>
+    </div>
+  </div>
+  <h2>Suas preferências</h2>
+  <p>Ficam salvas no seu navegador e valem para as próximas páginas.</p>
+  <p>Quer ver o efeito antes? Use a <a href="{{ url_for('inicio') }}#testar">área de teste</a>.</p>
+</section>
+{% endblock %}

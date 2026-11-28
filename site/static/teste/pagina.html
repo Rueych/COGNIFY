@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página de exemplo - Notícia Fictícia</title>
+<link rel="stylesheet" href="../extensao/content.css">
+<script src="chrome-shim.js" data-role="page"></script>
+<style>
+body { margin:0; background:#f9f9f9; color:#222; font-family:Arial,Helvetica,sans-serif; font-size:14px; line-height:1.5; }
+.barra { background:#0f7266; color:#fff; padding:12px 18px; font-size:13px; text-transform:uppercase; letter-spacing:1px; font-weight:bold; }
+.barra span { margin-right:20px; cursor:pointer; }
+.barra span:hover { text-decoration:underline; }
+.conteiner { max-width: 900px; margin: 0 auto; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+.miolo { display:flex; gap:24px; padding:24px; flex-wrap:wrap; }
+article { flex:1; min-width:300px; }
+aside { width:30%; min-width:250px; border-left:2px solid #eee; padding-left:20px; }
+.tag { color:#0f7266; font-size:12px; font-weight:bold; text-transform:uppercase; margin-bottom: 8px; display:inline-block; border-bottom: 2px solid #0f7266;}
+h1 { font-size:26px; line-height:1.2; margin:8px 0 12px; color: #111; }
+h2 { font-size:18px; margin:20px 0 10px; color: #333; }
+.linha { color:#777; font-size:12px; margin-bottom:16px; font-style: italic; }
+p { margin:0 0 14px; }
+
+/* Texto muito pequeno para testar o zoom da extensão */
+.texto-pequeno { font-size: 9px; color: #555; background: #f0f0f0; padding: 10px; border-radius: 4px; border: 1px dashed #ccc; margin-bottom: 15px;}
+
+/* Animação para testar o "Parar movimentos" */
+.animacao-teste { width: 60px; height: 60px; background: #ff6b6b; border-radius: 50%; margin: 15px auto; animation: pular 1s infinite alternate; }
+@keyframes pular { from { transform: translateY(0); } to { transform: translateY(-30px); background: #feca57; } }
+
+/* Formulário para testar o destaque */
+.form-teste { background: #f5f7fa; padding: 15px; border-radius: 6px; margin-top: 20px; }
+.form-teste input, .form-teste select { width: 100%; padding: 8px; margin-top: 5px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+.form-teste button { background: #0f7266; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; font-weight: bold; width: 100%; }
+
+aside h2 { margin-top:0; border-bottom: 1px solid #eee; padding-bottom: 8px; }
+aside ul { margin:0; padding-left:20px; }
+aside li { margin-bottom:10px; }
+aside a { color: #0f7266; text-decoration: none; }
+aside a:hover { text-decoration: underline; }
+
+@media (max-width:700px){ .miolo{flex-direction:column;} aside{width:100%; border-left:none; padding-left:0; border-top:2px solid #eee; padding-top:20px; margin-top:10px;} }
+</style>
+</head>
+<body>
+<div class="conteiner">
+<div class="barra"><span>Início</span><span>Ciência</span><span>Educação</span><span>Tecnologia</span></div>
+<div class="miolo">
+<main>
+<article>
+<span class="tag">Educação e Tecnologia</span>
+<h1>Por que ler na tela cansa tanto (e como resolver)</h1>
+<div class="linha">Publicado por Equipe Foco, 15 de Outubro · Tempo de leitura: 3 min</div>
+
+<p>Em muitos sites, as letras são minúsculas, as linhas são infinitas e os parágrafos ficam amontoados. Para quem tem dislexia ou TDAH, esse cenário aumenta a fadiga visual, reduz a velocidade da leitura e faz as palavras parecerem dançar na tela. <b>Mas a tecnologia pode ser uma aliada.</b></p>
+
+<p>Abaixo, deixamos um texto muito pequeno de propósito. Experimente usar a extensão <strong>Cognify</strong> para aumentar a fonte e veja como o layout se adapta!</p>
+<div class="texto-pequeno">
+  ESTE TEXTO ESTÁ MUITO PEQUENO! Se você está lendo isso com facilidade, sua visão é ótima. 
+  Caso contrário, use a extensão ao lado para aumentar a escala da fonte para 150% ou 200%. 
+  A extensão recalcula o tamanho sem quebrar o site, tornando a leitura acessível para todos, independentemente da idade ou de condições de neurodivergência.
+</div>
+
+<h2>Distrações que atrapalham o foco</h2>
+<p>Textos inteiros em MAIÚSCULAS, excesso de <strong>negrito</strong> em partes irrelevantes e banners animados roubam nossa atenção. Teste o modo <em>Parar Movimentos</em> na extensão para congelar a bolinha pulando abaixo:</p>
+
+<div class="animacao-teste" title="Esta bolinha vai parar se você ativar o Modo Calmo / Parar movimentos!"></div>
+
+<p>Cada pessoa lê de um jeito único. O segredo da acessibilidade moderna não é criar um site perfeito para todos, mas sim dar ao usuário o poder de personalizar sua própria experiência. Use as abas da extensão para alterar fontes (como Lexend e OpenDyslexic), aplicar a Régua de Leitura e até usar Inteligência Artificial para resumir esta página!</p>
+
+<div class="form-teste">
+  <h2>Teste de Formulário</h2>
+  <p>Ligue o "Destaque de formulários" (se disponível) ou experimente clicar nos campos. A IA também pode te ajudar a preencher informações.</p>
+  <label>Seu Nome: <input type="text" placeholder="Digite seu nome..."></label>
+  <label>Assunto de interesse: 
+    <select><option>Acessibilidade</option><option>Tecnologia</option><option>Saúde</option></select>
+  </label>
+  <button>Inscrever-se na Newsletter</button>
+</div>
+
+</article>
+</main>
+<aside>
+<h2>Leia também</h2>
+<ul>
+<li><a href="#">Como organizar as tarefas do dia usando IA</a></li>
+<li><a href="#">A técnica Pomodoro: Dez minutos de foco por vez</a></li>
+<li><a href="#">Entenda o que é a leitura em voz alta e seus benefícios</a></li>
+<li><a href="#">Ferramentas assistivas no ambiente de trabalho</a></li>
+</ul>
+<div style="margin-top: 30px; padding: 15px; background: #e3f1ef; border-radius: 8px;">
+  <strong>Dica:</strong> Selecione qualquer texto desta página, clique com o botão direito e escolha "Cognify IA" para testar os resumos inteligentes!
+</div>
+</aside>
+</div>
+</div>
+<script src="../extensao/content.js"></script>
+</body>
+</html>
